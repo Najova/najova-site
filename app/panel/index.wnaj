@@ -1,0 +1,3 @@
+$-- Copyright (c) 2026 MENZEEKO. All rights reserved.
+$-- Only /panel reaches this server (Caddy sends nothing else here).
+$redirect[/panel/]

@@ -1,0 +1,32 @@
+{
+  "inputs": [
+    {
+      "key": "panel_password",
+      "label": "Panel password",
+      "type": "password",
+      "required": true,
+      "description": "Signs you in to the panel at /panel on this server's link, with the user name panel. 12 characters or more."
+    },
+    {
+      "key": "site_git",
+      "label": "Site Git URL",
+      "type": "url",
+      "required": false,
+      "description": "Optional: a public Git repository with your site at its top. Leave it empty to start with the starter page and add your site later."
+    }
+  ],
+  "secrets": [],
+  "services": [
+    {
+      "name": "site",
+      "image": "ghcr.io/najova/najova-site:0.1.0",
+      "port": 8080,
+      "dataPath": "/home/container",
+      "env": {
+        "NAJOVA_PANEL_PASSWORD": "{{inputs.panel_password}}",
+        "NAJOVA_PROJECT_GIT": "{{inputs.site_git}}"
+      },
+      "resources": { "ram": 256, "cpu": 50, "disk": 1 }
+    }
+  ]
+}

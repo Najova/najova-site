@@ -1,0 +1,19 @@
+$-- Copyright (c) 2026 MENZEEKO. All rights reserved.
+$-- The starter site: what a new Najova Site server shows until its owner puts their own site in /home/container/site.
+$page[Your Najova site is running;description=A new site served by Najova, waiting for its pages.]
+  $heading[Your Najova site is running]
+  $paragraph[This server is ready. It is showing this starter page because no site has been put on it yet.]
+  $heading[Put your site here;2]
+  $items[type=numbered]
+    $paragraph[Open **/panel** on this server's link and sign in with the user name `panel` and the panel password you chose.]
+    $paragraph[Give the panel the address of a public Git repository with your site in it, or upload your site's files with BitQate's File Manager into the `site` folder.]
+    $paragraph[Press **Restart** in the panel. Your site replaces this page.]
+  $enditems
+  $heading[New to Najova?;2]
+  $paragraph[A site made with Najova is a folder of `.wnaj` pages: each one is a page of your site, written in a few readable lines. Start with the guide to web pages, then copy an example into your site.]
+  $row
+    $link[Web pages guide;https://docs.najova.com/guides/web-pages.naja;look=primary]
+    $link[Najova docs;https://docs.najova.com/]
+    $link[najova.com;https://najova.com/]
+  $endrow
+$endpage

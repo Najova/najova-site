@@ -1,0 +1,122 @@
+$-- Copyright (c) 2026 MENZEEKO. All rights reserved.
+$-- The panel at /panel. Caddy signs people in before a request gets here (user panel, the panel password); this page
+$-- shows the site's state and logs and leaves requests for the supervisor (start.sh) as files in .panel/inbox.
+$let[home;$env[NAJOVA_SITE_HOME]]
+$if[$get[home] == nil]
+  $set[home;/home/container]
+$endif
+$let[inbox;$get[home]/.panel/inbox]
+
+$-- Only the same site may send a form here: a page elsewhere can't make a signed-in browser press these buttons.
+$function[sameSite]
+  $let[host;$request[header.host]]
+  $let[from;$request[header.origin]]
+  $if[$get[from] == nil]
+    $set[from;$request[header.referer]]
+  $endif
+  $if[$get[host] == nil || $get[from] == nil]
+    $return[false]
+  $endif
+  $let[s;https://$get[host]]
+  $let[p;http://$get[host]]
+  $return[$get[from] == $get[s] || $get[from] == $get[p] || $startsWith[$get[from];$get[s]/] || $startsWith[$get[from];$get[p]/]]
+$endfunction
+
+$-- The last lines of a log, at most n.
+$function[lastLines;file;n]
+  $if[!$exists[$get[file]]]
+    $return[(nothing yet)]
+  $endif
+  $let[lines;$split[$trim[$readFile[$get[file]]];"\n"]]
+  $if[$count[$get[lines]] > $get[n]]
+    $set[lines;$slice[$get[lines];-$get[n]]]
+  $endif
+  $return[$join[$get[lines];"\n"]]
+$endfunction
+
+$let[refused;false]
+$if[$request[method] == "POST" && !$sameSite[]]
+  $set[refused;true]
+  $status[403]
+$elseif[$request[method] == "POST"]
+  $let[act;$request[query.act]]
+  $if[$get[act] == "giturl"]
+    $let[url;$trim[$request[form.url]]]
+    $if[$startsWith[$get[url];https://] && $find[$get[url]; ] == nil && $count[$get[url]] < 400]
+      $writeFile[$get[home]/.panel/git-url;$get[url]]
+      $writeFile[$get[inbox]/pull;]
+    $endif
+  $elseif[$find[$list[start;stop;restart;pull;update];$get[act]] != nil]
+    $writeFile[$get[inbox]/$get[act];]
+  $endif
+  $redirect[/panel/?sent=$get[act]]
+$endif
+
+$-- The supervisor's status file: one "key: value" per line. field gives one value, or - when it is not there.
+$let[statusText;]
+$if[$exists[$get[home]/.panel/status]]
+  $set[statusText;$readFile[$get[home]/.panel/status]]
+$endif
+$function[field;text;name]
+  $each[line;$split[$get[text];"\n"]]
+    $if[$startsWith[$get[line];$get[name]: ]]
+      $return[$trim[$slice[$get[line];$count[$get[name]] + 3]]]
+    $endif
+  $endeach
+  $return[-]
+$endfunction
+
+$if[$get[refused]]
+  $page[Not sent;index=no]
+    $paragraph[That request came from another site, so it was not sent.]
+  $endpage
+$else
+$page[Najova Site panel;index=no]
+  $heading[Najova Site panel]
+  $if[$find[$list[start;stop;restart;pull;update;giturl];$request[query.sent]] != nil]
+    $paragraph[Sent: **$request[query.sent]**. It takes a few seconds: refresh to see it.]
+  $endif
+  $section
+    $heading[Site;2]
+    $paragraph[State: **$field[$get[statusText];site]** since $field[$get[statusText];since]]
+    $paragraph[Last: $field[$get[statusText];last]]
+    $paragraph[Najova: $field[$get[statusText];najova]]
+    $row
+      $form[/panel/?act=restart;method=post]
+        $button[Restart;look=primary]
+      $endform
+      $form[/panel/?act=start;method=post]
+        $button[Start]
+      $endform
+      $form[/panel/?act=stop;method=post]
+        $button[Stop]
+      $endform
+      $form[/panel/?act=update;method=post]
+        $button[Update Najova]
+      $endform
+    $endrow
+  $endsection
+  $section
+    $heading[Get the site from Git;2]
+    $paragraph[A public repository with your site at its top (its `.wnaj` pages). Saving it fetches it now; **Pull** fetches the newest version later.]
+    $form[/panel/?act=giturl;method=post]
+      $input[url;Repository address;placeholder=https://github.com/you/your-site;value=$field[$get[statusText];git]]
+      $button[Save and fetch;look=primary]
+    $endform
+    $form[/panel/?act=pull;method=post]
+      $button[Pull]
+    $endform
+  $endsection
+  $section
+    $heading[Or upload it;2]
+    $paragraph[Open this server's **File Manager** in BitQate, go into the `site` folder, upload a .zip of your site and extract it there. Then press **Restart** above.]
+  $endsection
+  $section
+    $heading[Site log;2]
+    $code[$lastLines[$get[home]/logs/site.log;60];lang=output;copy=no]
+    $heading[Panel log;2]
+    $code[$lastLines[$get[home]/logs/panel.log;20];lang=output;copy=no]
+  $endsection
+  $paragraph[Made with [Najova](https://najova.com/). Docs: [docs.najova.com](https://docs.najova.com/).]
+$endpage
+$endif
