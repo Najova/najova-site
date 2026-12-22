@@ -14,8 +14,9 @@ AIsocialContent `docs/business/bitqate-najova-app.md`.
   - **the site**: `naja serve` in `/home/container/site` (from `NAJOVA_PROJECT_GIT`, the panel's Git address, the File
     Manager, or the starter site in `app/starter`).
 - Console commands (BitQate's Console command line): status, start, stop, restart, pull, update, help.
-- Everything kept lives in `/home/container` (BitQate keeps only the dataPath): `najova/`, `site/` (and
-  `site.previous/`), `logs/`, `.panel/`.
+- Everything kept lives in `/home/container`, which BitQate always keeps: `najova/`, `site/` (and `site.previous/`),
+  `logs/`, `.panel/`. BitQate refuses `/home/container` or any folder in it as a dataPath ("reserved"), so the manifest
+  keeps BitQate's default `/app/data`, which the app does not use.
 
 Why Caddy does the sign-in: Najova 1.0.0-rc.1 has no sessions, password hashing, secure random or rate limits yet
 (Workbench-only). When they reach RC, the panel can sign people in itself and take uploads.
@@ -29,6 +30,11 @@ Then http://127.0.0.1:18080/ (starter page) and /panel (user `panel`). Checked o
 rc.1; sign-in refuses no or a wrong password; buttons refuse other sites (403); stop, start, restart, Git fetch and
 pull, `file://` refused, crash restart with back-off, Console commands, Update Najova, any user id (uid 1234 on an
 empty tmpfs); idle about 17 MB of memory, 18 MB of disk for Najova.
+
+On BitQate (22 Dec 2026, a test server at the listing size, 256 MB / 0.5 vCPU / 1 GB, made with the API as
+`mode: "image"`, `appPort: 8080`, then deleted): installed rc.1 itself, starter page 200, panel 401 without and 200
+with the password, Git fetch from GitHub, other-site refusal 403, and after a server restart Najova and the site
+were still there (no reinstall).
 
 ## Publishing (only with the owner's go)
 `bitqate/manifest.json` and `bitqate/listing.md`. The image goes to `ghcr.io/najova/najova-site:<version>` (public:
