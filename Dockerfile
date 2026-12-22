@@ -10,7 +10,7 @@ LABEL org.opencontainers.image.title="Najova Site" \
       org.opencontainers.image.source="https://github.com/najova/najova-site" \
       org.opencontainers.image.url="https://najova.com" \
       org.opencontainers.image.licenses="Apache-2.0" \
-      org.opencontainers.image.version="0.1.0"
+      org.opencontainers.image.version="0.1.1"
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates curl git unzip tini procps \
  && rm -rf /var/lib/apt/lists/* \

@@ -19,9 +19,8 @@
   "services": [
     {
       "name": "site",
-      "image": "ghcr.io/najova/najova-site:0.1.0",
+      "image": "ghcr.io/najova/najova-site:0.1.1",
       "port": 8080,
-      "dataPath": "/app/data",
       "env": {
         "NAJOVA_PANEL_PASSWORD": "{{inputs.panel_password}}",
         "NAJOVA_PROJECT_GIT": "{{inputs.site_git}}"

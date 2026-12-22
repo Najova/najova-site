@@ -5,6 +5,8 @@
 # panel or the Console asks: start, stop, restart, pull, update, status, help.
 # Everything it keeps is under /home/container, the only folder BitQate keeps between restarts.
 set -u
+# The container has a terminal, so git must never stop to ask for a user name there: it fails and says so instead.
+export GIT_TERMINAL_PROMPT=0
 
 H="${HOME:-/home/container}"
 APP=/opt/najova-site
@@ -279,14 +281,18 @@ status
 say "Ready on port $PORT. Panel: /panel (user name panel, your panel password)."
 
 # The Console's command line: each line typed there becomes a request like the panel's.
-# (A background part of a script reads nothing unless it is given stdin by hand: fd 3 carries it.)
-if [ ! -t 0 ]; then
-	exec 3<&0
-	(while IFS= read -r line <&3; do
-		cmd="$(printf '%s' "$line" | tr -cd 'a-z')"
+# BitQate runs the container with a terminal (TTY); a plain pipe works too. (A background part of a script reads nothing
+# unless it is given stdin by hand: fd 3 carries it.) On a terminal, an end of input (Ctrl+D) is not the last word.
+exec 3<&0
+(while :; do
+	if IFS= read -r line <&3; then
+		cmd="$(printf '%s' "$line" | tr 'A-Z' 'a-z' | tr -cd 'a-z')"
 		[ -n "$cmd" ] && : > "$INBOX/$cmd"
-	done) &
-fi
+	else
+		[ -t 3 ] || break
+		sleep 1
+	fi
+done) &
 
 # Shows the site's own output in the Console as it comes.
 tail -n 0 -F "$LOGS/site.log" 2>/dev/null &

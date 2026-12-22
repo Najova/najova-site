@@ -13,10 +13,10 @@ AIsocialContent `docs/business/bitqate-najova-app.md`.
     `.panel/inbox`; it refuses requests from other sites (Origin/Referer check).
   - **the site**: `naja serve` in `/home/container/site` (from `NAJOVA_PROJECT_GIT`, the panel's Git address, the File
     Manager, or the starter site in `app/starter`).
-- Console commands (BitQate's Console command line): status, start, stop, restart, pull, update, help.
+- Console commands (BitQate's Console command line; its containers run with a TTY): status, start, stop, restart, pull, update, help.
 - Everything kept lives in `/home/container`, which BitQate always keeps: `najova/`, `site/` (and `site.previous/`),
-  `logs/`, `.panel/`. BitQate refuses `/home/container` or any folder in it as a dataPath ("reserved"), so the manifest
-  keeps BitQate's default `/app/data`, which the app does not use.
+  `logs/`, `.panel/`. The manifest has no `dataPath` on purpose: with one set, BitQate mounts the volume there instead of
+  at `/home/container`, and the site is lost when the container is made again (BitQate's review, 23 Dec 2026).
 
 Why Caddy does the sign-in: Najova 1.0.0-rc.1 has no sessions, password hashing, secure random or rate limits yet
 (Workbench-only). When they reach RC, the panel can sign people in itself and take uploads.
@@ -43,3 +43,8 @@ a public release); one test deploy on our BitQate account, then delete it; the o
 ## Licence
 This app (the image, supervisor, panel and starter site) is under the Apache License 2.0: see `LICENSE`. Najova itself is not in
 the image: it is downloaded from najova.com on the first start and is under the Najova EULA (https://najova.com/eula/).
+
+## Checks
+`node test-console.mjs najova-site:dev ns1 18102` runs the image with a terminal (as BitQate does) and types every
+Console command, then makes the container again on the same volume and checks the site is still there. Add `pipe` to run
+it without a terminal.
