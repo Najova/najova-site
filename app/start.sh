@@ -1,5 +1,5 @@
 #!/bin/sh
-# Copyright (c) 2026 MENZEEKO. All rights reserved.
+# Copyright (c) 2026 MENZEEKO. Licensed under the Apache License 2.0 (see LICENSE).
 # Najova Site: the container's first program (under tini). It installs Najova on the first start, starts Caddy in front
 # (sign-in for /panel, everything else to the site), the panel and the site, restarts what stops, and does what the
 # panel or the Console asks: start, stop, restart, pull, update, status, help.

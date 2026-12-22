@@ -1,4 +1,4 @@
-$-- Copyright (c) 2026 MENZEEKO. All rights reserved.
+$-- Copyright (c) 2026 MENZEEKO. Licensed under the Apache License 2.0 (see LICENSE).
 $-- The panel at /panel. Caddy signs people in before a request gets here (user panel, the panel password); this page
 $-- shows the site's state and logs and leaves requests for the supervisor (start.sh) as files in .panel/inbox.
 $let[home;$env[NAJOVA_SITE_HOME]]

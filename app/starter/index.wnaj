@@ -1,4 +1,4 @@
-$-- Copyright (c) 2026 MENZEEKO. All rights reserved.
+$-- Copyright (c) 2026 MENZEEKO. Licensed under the Apache License 2.0 (see LICENSE).
 $-- The starter site: what a new Najova Site server shows until its owner puts their own site in /home/container/site.
 $page[Your Najova site is running;description=A new site served by Najova, waiting for its pages.]
   $heading[Your Najova site is running]

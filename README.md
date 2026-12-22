@@ -33,3 +33,7 @@ empty tmpfs); idle about 17 MB of memory, 18 MB of disk for Najova.
 ## Publishing (only with the owner's go)
 `bitqate/manifest.json` and `bitqate/listing.md`. The image goes to `ghcr.io/najova/najova-site:<version>` (public:
 a public release); one test deploy on our BitQate account, then delete it; the owner submits the listing.
+
+## Licence
+This app (the image, supervisor, panel and starter site) is under the Apache License 2.0: see `LICENSE`. Najova itself is not in
+the image: it is downloaded from najova.com on the first start and is under the Najova EULA (https://najova.com/eula/).

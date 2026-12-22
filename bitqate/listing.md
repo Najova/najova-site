@@ -6,7 +6,7 @@
 | Listing ID | `najova-site` (can never change) |
 | Summary (160 max) | Serve a website made with Najova: readable pages, from a Git repository or the File Manager, with a panel to restart it and read its logs. |
 | Category | Developer tools |
-| Icon URL | https://najova.com/assets/icon-256.png (to add: a 256 px PNG of the Najova icon) |
+| Icon URL | https://najova.com/assets/icon-256.png |
 | Website | https://najova.com |
 | Manifest | `manifest.json` in this folder |
 | Size | 256 MB, 0.5 vCPU, 1 GB disk: about US$1.06 a month (BitQate's prices on 22 Dec 2026) |
@@ -22,3 +22,5 @@ The panel shows whether the site is running, its log, and buttons to start, stop
 A Najova site is a folder of .wnaj pages, each one a page of your site written in a few readable lines. Learn it at https://docs.najova.com.
 
 This server runs Najova 1.0 Release Candidate builds until Najova 1.0 is out. Everything you add is kept in /home/container: your site, its data and the logs.
+
+This app is open source under the Apache License 2.0. On its first start it downloads Najova from najova.com, which is under the Najova EULA: https://najova.com/eula/
